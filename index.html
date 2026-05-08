@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CU Next Storm — Landscaping, Hardscaping & Snow Removal</title>
+  <meta name="description" content="CU Next Storm delivers professional landscaping, hardscaping, irrigation, planting, maintenance, and snow removal services." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --purple: #3d1fa8;
+      --purple-dark: #2d1580;
+      --purple-mid: #4a28c0;
+      --purple-light: #6b46e0;
+      --accent: #a78bfa;
+      --white: #ffffff;
+      --off-white: #f8f7ff;
+      --gray-100: #f2f1f8;
+      --gray-200: #e4e2f2;
+      --gray-500: #9491b0;
+      --gray-700: #4a4768;
+      --gray-900: #1a1730;
+      --text: #1a1730;
+      --text-muted: #6b6888;
+      --radius: 14px;
+      --radius-lg: 22px;
+      --shadow: 0 4px 20px rgba(61,31,168,0.1);
+      --shadow-lg: 0 12px 40px rgba(61,31,168,0.18);
+      --transition: 0.25s cubic-bezier(0.4,0,0.2,1);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; line-height: 1.6; }
+
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 28px; }
+    a { text-decoration: none; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 26px; border-radius: 50px; font-weight: 600;
+      font-size: 15px; cursor: pointer; border: none; transition: all var(--transition); white-space: nowrap;
+    }
+    .btn-white { background: var(--white); color: var(--purple); }
+    .btn-white:hover { background: var(--accent); color: var(--white); transform: translateY(-2px); }
+    .btn-outline-white { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.55); }
+    .btn-outline-white:hover { background: rgba(255,255,255,0.12); border-color: var(--white); transform: translateY(-2px); }
+    .btn-purple { background: var(--purple); color: var(--white); }
+    .btn-purple:hover { background: var(--purple-dark); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+    .section-tag {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 13px; font-weight: 700; padding: 6px 16px; border-radius: 50px; margin-bottom: 16px;
+    }
+    .tag-white { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: var(--white); }
+    .tag-purple { background: rgba(61,31,168,0.1); border: 1px solid rgba(61,31,168,0.2); color: var(--purple); }
+
+    /* SCROLL PROGRESS */
+    #progress { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg,var(--purple),var(--accent)); z-index: 9999; width: 0; transition: width 0.1s; }
+
+    /* TOP BAR */
+    #topbar { background: var(--gray-900); padding: 9px 0; }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .topbar-left { display: flex; align-items: center; gap: 24px; }
+    .topbar-item { display: flex; align-items: center; gap: 7px; font-size: 13px; color: rgba(255,255,255,0.7); }
+    .topbar-item svg { width: 14px; height: 14px; opacity: 0.7; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; }
+    .topbar-right span { font-size: 13px; color: rgba(255,255,255,0.6); }
+    .social-icon { width: 28px; height: 28px; border-radius: 6px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.8); transition: all var(--transition); cursor: pointer; }
+    .social-icon:hover { background: var(--purple); color: var(--white); }
+
+    /* NAVBAR */
+    #navbar { background: var(--white); border-bottom: 1px solid var(--gray-200); position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 12px rgba(0,0,0,0.06); transition: all var(--transition); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; gap: 16px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 20px; color: var(--purple); }
+    .logo-mark { width: 40px; height: 40px; background: linear-gradient(135deg, var(--purple), var(--purple-light)); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+    .nav-links { display: flex; align-items: center; gap: 2px; list-style: none; }
+    .nav-links > li { position: relative; }
+    .nav-links a { display: flex; align-items: center; gap: 4px; padding: 8px 14px; border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--gray-700); transition: all var(--transition); }
+    .nav-links a:hover, .nav-links a.active { background: var(--gray-100); color: var(--purple); }
+    .nav-links .has-drop > a::after { content: '▾'; font-size: 10px; margin-left: 2px; }
+    .dropdown { position: absolute; top: calc(100% + 8px); left: 0; background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 8px; min-width: 200px; box-shadow: var(--shadow-lg); opacity: 0; pointer-events: none; transform: translateY(-8px); transition: all var(--transition); z-index: 100; }
+    .has-drop:hover .dropdown { opacity: 1; pointer-events: all; transform: translateY(0); }
+    .dropdown a { display: block; padding: 9px 14px; border-radius: 8px; font-size: 14px; color: var(--gray-700); }
+    .dropdown a:hover { background: var(--gray-100); color: var(--purple); }
+    .nav-call { display: flex; align-items: center; gap: 10px; background: var(--purple); border-radius: 50px; padding: 10px 20px; color: var(--white); transition: all var(--transition); }
+    .nav-call:hover { background: var(--purple-dark); transform: translateY(-1px); }
+    .nav-call .call-label { font-size: 11px; opacity: 0.8; font-weight: 500; line-height: 1; }
+    .nav-call .call-number { font-size: 15px; font-weight: 800; line-height: 1; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+    .hamburger span { width: 24px; height: 2px; background: var(--purple); border-radius: 2px; display: block; transition: all var(--transition); }
+
+    /* MOBILE MENU */
+    .mobile-drawer { position: fixed; inset: 0; background: var(--purple-dark); z-index: 999; display: flex; flex-direction: column; padding: 80px 32px 40px; transform: translateX(100%); transition: transform 0.35s cubic-bezier(0.4,0,0.2,1); }
+    .mobile-drawer.open { transform: translateX(0); }
+    .mobile-drawer a { display: block; padding: 16px 0; font-size: 20px; font-weight: 700; color: var(--white); border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .drawer-close { position: absolute; top: 20px; right: 24px; background: none; border: none; font-size: 28px; color: var(--white); cursor: pointer; }
+
+    /* HERO */
+    #hero { background: linear-gradient(135deg, var(--purple-dark) 0%, var(--purple-mid) 55%, #5b35d5 100%); padding: 80px 0 0; position: relative; overflow: hidden; }
+    .snowflake-deco { position: absolute; opacity: 0.12; pointer-events: none; animation: spin-slow 20s linear infinite; }
+    .snowflake-deco svg { fill: white; }
+    .sf-tl { top: 60px; left: 40px; width: 100px; }
+    .sf-tr { top: 40px; right: 60px; width: 140px; animation-direction: reverse; }
+    .sf-bl { bottom: 80px; left: 80px; width: 70px; animation-duration: 30s; }
+    @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; align-items: end; }
+    .hero-left { padding: 0 0 70px 0; position: relative; z-index: 2; }
+    .hero-left h1 { font-size: clamp(36px, 5.5vw, 62px); font-weight: 900; color: var(--white); line-height: 1.1; margin-bottom: 20px; }
+    .hero-left p { font-size: 16px; color: rgba(255,255,255,0.78); max-width: 440px; margin-bottom: 32px; line-height: 1.75; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 36px; }
+    .hero-proof { display: flex; align-items: center; gap: 16px; }
+    .avatar-row { display: flex; }
+    .av { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--purple-mid); background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: var(--white); margin-left: -8px; flex-shrink: 0; }
+    .av:first-child { margin-left: 0; }
+    .google-badge { display: flex; align-items: center; gap: 8px; }
+    .g-circle { width: 28px; height: 28px; border-radius: 50%; background: var(--white); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px; color: #4285f4; flex-shrink: 0; }
+    .g-stars { color: #facc15; font-size: 13px; line-height: 1; }
+    .g-text { font-size: 12px; color: rgba(255,255,255,0.75); }
+    .hero-right { position: relative; z-index: 2; align-self: end; }
+    .hero-img-wrap { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 20px 20px 0 0; overflow: hidden; margin-left: 24px; }
+    .hero-img-wrap img { width: 100%; height: 420px; object-fit: cover; display: block; }
+
+    /* SERVICE TABS */
+    .service-tabs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 40px; }
+    .stab { padding: 9px 20px; border: 1.5px solid var(--gray-200); border-radius: 50px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all var(--transition); background: var(--white); color: var(--gray-700); }
+    .stab.active, .stab:hover { background: var(--purple); color: var(--white); border-color: var(--purple); }
+
+    /* ABOUT */
+    #about { padding: 90px 0 0; }
+    .about-tag-row { text-align: center; margin-bottom: 24px; }
+    .about-headline { text-align: center; font-size: clamp(22px, 3.5vw, 38px); font-weight: 800; max-width: 760px; margin: 0 auto 48px; line-height: 1.3; }
+    .about-img { border-radius: var(--radius-lg); overflow: hidden; }
+    .about-img-inner { height: 360px; background: linear-gradient(160deg, #e8e6f5 0%, #d4d0ee 100%); display: flex; align-items: center; justify-content: center; font-size: 80px; position: relative; overflow: hidden; }
+    .about-img-inner img { width: 100%; height: 100%; object-fit: cover; }
+    .stats-overlay { background: var(--purple); border-radius: 0 0 var(--radius-lg) var(--radius-lg); display: grid; grid-template-columns: repeat(4, 1fr); }
+    .stat-item { padding: 28px 16px; text-align: center; border-right: 1px solid rgba(255,255,255,0.15); }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-size: 36px; font-weight: 900; color: var(--white); line-height: 1; margin-bottom: 6px; }
+    .stat-lbl { font-size: 13px; color: rgba(255,255,255,0.7); font-weight: 500; }
+
+    /* SERVICES */
+    #services { padding: 90px 0; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .svc-card { border: 1.5px solid var(--gray-200); border-radius: var(--radius-lg); padding: 32px 28px; transition: all var(--transition); cursor: default; position: relative; overflow: hidden; }
+    .svc-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, var(--purple), var(--purple-light)); opacity: 0; transition: opacity var(--transition); }
+    .svc-card:hover::before { opacity: 1; }
+    .svc-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: transparent; }
+    .svc-card > * { position: relative; z-index: 1; }
+    .svc-icon { width: 56px; height: 56px; border-radius: 14px; background: var(--gray-100); display: flex; align-items: center; justify-content: center; font-size: 26px; margin-bottom: 18px; transition: background var(--transition); }
+    .svc-card:hover .svc-icon { background: rgba(255,255,255,0.2); }
+    .svc-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; transition: color var(--transition); }
+    .svc-card p { font-size: 14px; color: var(--text-muted); line-height: 1.65; transition: color var(--transition); }
+    .svc-card:hover h3 { color: var(--white); }
+    .svc-card:hover p { color: rgba(255,255,255,0.8); }
+    .svc-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; font-size: 14px; font-weight: 600; color: var(--purple); transition: color var(--transition); }
+    .svc-card:hover .svc-link { color: var(--white); }
+
+    /* TEAM */
+    #team { padding: 90px 0; background: var(--off-white); }
+    .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .team-card { background: var(--white); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); transition: all var(--transition); text-align: center; }
+    .team-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .team-photo { height: 200px; position: relative; overflow: hidden; }
+    .team-photo-inner { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 56px; transition: transform var(--transition); }
+    .team-card:hover .team-photo-inner { transform: scale(1.05); }
+    .team-share { position: absolute; top: 12px; right: 12px; width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,0.9); display: flex; align-items: center; justify-content: center; font-size: 13px; cursor: pointer; transition: all var(--transition); }
+    .team-share:hover { background: var(--purple); }
+    .team-info { padding: 20px 16px; }
+    .team-info h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .team-info p { font-size: 13px; color: var(--text-muted); }
+
+    /* HOW IT WORKS */
+    #how { padding: 90px 0; background: linear-gradient(135deg, var(--purple-dark), var(--purple-mid)); }
+    .how-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .how-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: var(--radius-lg); padding: 36px 24px; text-align: center; transition: all var(--transition); }
+    .how-card:hover { background: rgba(255,255,255,0.15); transform: translateY(-5px); }
+    .how-num { width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,0.15); border: 2px solid rgba(255,255,255,0.3); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900; color: var(--white); margin: 0 auto 16px; }
+    .how-icon { font-size: 34px; margin-bottom: 14px; display: block; }
+    .how-card h3 { font-size: 17px; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+    .how-card p { font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.6; }
+
+    /* SECTION HEADER */
+    .section-header { text-align: center; margin-bottom: 52px; }
+    .section-header h2 { font-size: clamp(28px, 4vw, 42px); font-weight: 800; line-height: 1.2; margin-bottom: 12px; }
+    .section-header p { font-size: 16px; color: var(--text-muted); max-width: 520px; margin: 0 auto; }
+    .section-header.light h2 { color: var(--white); }
+    .section-header.light p { color: rgba(255,255,255,0.7); }
+
+    /* FAQ */
+    #faq { padding: 90px 0; }
+    .faq-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .faq-left { position: relative; }
+    .faq-img { border-radius: var(--radius-lg); overflow: hidden; height: 460px; background: linear-gradient(160deg, #e8e6f5, #c8c4e8); display: flex; align-items: center; justify-content: center; font-size: 80px; }
+    .faq-img img { width: 100%; height: 100%; object-fit: cover; }
+    .faq-list { display: flex; flex-direction: column; gap: 12px; }
+    .faq-item { background: var(--white); border: 1.5px solid var(--gray-200); border-radius: var(--radius); overflow: hidden; transition: box-shadow var(--transition); }
+    .faq-item:hover { box-shadow: var(--shadow); }
+    .faq-item.open { border-color: var(--purple); }
+    .faq-q { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; cursor: pointer; gap: 12px; }
+    .faq-q h3 { font-size: 15px; font-weight: 600; line-height: 1.4; }
+    .faq-chevron { width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0; background: var(--gray-100); display: flex; align-items: center; justify-content: center; font-size: 11px; transition: all var(--transition); }
+    .faq-item.open .faq-chevron { background: var(--purple); color: var(--white); transform: rotate(180deg); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease; padding: 0 20px; }
+    .faq-a p { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+    .faq-item.open .faq-a { max-height: 200px; padding: 0 20px 18px; }
+
+    /* BLOG */
+    #blog { padding: 90px 0; background: var(--off-white); }
+    .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .blog-card { background: var(--white); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); transition: all var(--transition); }
+    .blog-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .blog-thumb { height: 200px; position: relative; overflow: hidden; }
+    .blog-thumb-inner { width: 100%; height: 100%; background: linear-gradient(160deg,#d4d0ee,#b8b2e8); display: flex; align-items: center; justify-content: center; font-size: 56px; transition: transform var(--transition); }
+    .blog-card:hover .blog-thumb-inner { transform: scale(1.06); }
+    .blog-date { position: absolute; bottom: 12px; left: 12px; background: var(--purple); color: var(--white); border-radius: 8px; padding: 6px 10px; text-align: center; min-width: 42px; }
+    .blog-date .day { font-size: 18px; font-weight: 800; line-height: 1; }
+    .blog-date .mon { font-size: 10px; text-transform: uppercase; font-weight: 600; opacity: 0.85; }
+    .blog-body { padding: 24px; }
+    .blog-cat { font-size: 12px; font-weight: 700; color: var(--purple); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+    .blog-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 10px; line-height: 1.4; }
+    .blog-card p { font-size: 14px; color: var(--text-muted); line-height: 1.65; margin-bottom: 16px; }
+    .blog-read { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--purple); transition: gap var(--transition); }
+    .blog-card:hover .blog-read { gap: 10px; }
+
+    /* QUOTE FORM */
+    #quote { padding: 90px 0; }
+    .quote-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .quote-left h2 { font-size: clamp(26px, 3.5vw, 40px); font-weight: 800; margin-bottom: 14px; }
+    .quote-left p { font-size: 15px; color: var(--text-muted); line-height: 1.7; margin-bottom: 28px; }
+    .q-feature { display: flex; gap: 14px; margin-bottom: 18px; }
+    .q-icon { width: 40px; height: 40px; border-radius: 10px; background: rgba(61,31,168,0.1); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+    .q-text h4 { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+    .q-text p { font-size: 13px; color: var(--text-muted); margin: 0; }
+    .quote-form { background: var(--white); border: 1.5px solid var(--gray-200); border-radius: var(--radius-lg); padding: 36px; box-shadow: var(--shadow-lg); }
+    .quote-form h3 { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+    .quote-form .sub { font-size: 14px; color: var(--text-muted); margin-bottom: 24px; }
+    .pill-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .pill { padding: 7px 15px; border: 1.5px solid var(--gray-200); border-radius: 50px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all var(--transition); background: var(--white); }
+    .pill.active { background: var(--purple); color: var(--white); border-color: var(--purple); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .fg { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
+    .fg label { font-size: 12px; font-weight: 700; color: var(--gray-700); text-transform: uppercase; letter-spacing: 0.3px; }
+    .fg input, .fg select, .fg textarea { padding: 11px 14px; border: 1.5px solid var(--gray-200); border-radius: 10px; font-size: 14px; font-family: inherit; outline: none; background: var(--white); transition: border-color var(--transition); }
+    .fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--purple); }
+    .fg textarea { resize: vertical; min-height: 90px; }
+    .submit-btn { width: 100%; justify-content: center; padding: 15px; border-radius: 12px; font-size: 15px; }
+    .form-note { text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 10px; }
+    #successMsg { display: none; text-align: center; padding: 48px 24px; }
+    #successMsg .s-icon { font-size: 56px; margin-bottom: 16px; }
+    #successMsg h3 { font-size: 22px; font-weight: 800; color: var(--purple); margin-bottom: 8px; }
+    #successMsg p { color: var(--text-muted); font-size: 15px; }
+
+    /* TESTIMONIALS */
+    #testimonials { padding: 90px 0; background: var(--off-white); }
+    .t-wrapper { overflow: hidden; }
+    .t-track { display: flex; gap: 24px; transition: transform 0.5s cubic-bezier(0.4,0,0.2,1); }
+    .t-card { min-width: 360px; flex-shrink: 0; background: var(--white); border: 1.5px solid var(--gray-200); border-radius: var(--radius-lg); padding: 32px; }
+    .t-stars { color: #facc15; font-size: 17px; margin-bottom: 14px; }
+    .t-text { font-size: 15px; color: var(--text); line-height: 1.7; font-style: italic; margin-bottom: 22px; }
+    .t-author { display: flex; align-items: center; gap: 12px; }
+    .t-av { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--purple), var(--accent)); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; color: var(--white); flex-shrink: 0; }
+    .t-name { font-weight: 700; font-size: 14px; }
+    .t-loc { font-size: 12px; color: var(--text-muted); }
+    .t-controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 32px; }
+    .t-arrow { width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--gray-200); background: var(--white); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 15px; transition: all var(--transition); }
+    .t-arrow:hover { background: var(--purple); color: var(--white); border-color: var(--purple); }
+    .t-dots { display: flex; gap: 8px; }
+    .t-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gray-200); cursor: pointer; transition: all var(--transition); }
+    .t-dot.active { background: var(--purple); width: 22px; border-radius: 4px; }
+
+    /* EMERGENCY BANNER */
+    #emergency { background: linear-gradient(135deg, var(--gray-900), var(--purple-dark)); padding: 60px 0; }
+    .em-inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+    .em-text h2 { font-size: clamp(24px, 3.5vw, 38px); font-weight: 900; color: var(--white); margin-bottom: 6px; }
+    .em-text p { font-size: 16px; color: rgba(255,255,255,0.7); }
+    .em-right { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .em-phone { display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: var(--radius); padding: 14px 22px; transition: all var(--transition); }
+    .em-phone:hover { background: rgba(255,255,255,0.18); transform: translateY(-2px); }
+    .em-phone .ph-label { font-size: 11px; color: rgba(255,255,255,0.6); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+    .em-phone .ph-num { font-size: 22px; font-weight: 900; color: var(--white); line-height: 1; }
+
+    /* FOOTER */
+    footer { background: var(--gray-900); color: rgba(255,255,255,0.65); padding: 70px 0 28px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 56px; }
+    .footer-logo { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 18px; color: var(--white); margin-bottom: 14px; }
+    .footer-logo .logo-mark { background: linear-gradient(135deg, var(--purple), var(--purple-light)); }
+    .footer-desc { font-size: 14px; line-height: 1.7; max-width: 250px; }
+    .f-socials { display: flex; gap: 10px; margin-top: 18px; }
+    .f-soc { width: 34px; height: 34px; border-radius: 9px; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; color: rgba(255,255,255,0.7); transition: all var(--transition); cursor: pointer; }
+    .f-soc:hover { background: var(--purple); color: var(--white); transform: translateY(-2px); }
+    .footer-col h4 { font-size: 13px; font-weight: 700; color: var(--white); margin-bottom: 18px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .footer-col ul a { font-size: 14px; color: rgba(255,255,255,0.55); transition: color var(--transition); }
+    .footer-col ul a:hover { color: var(--accent); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 28px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; flex-wrap: wrap; gap: 12px; }
+    .footer-bottom a { color: rgba(255,255,255,0.4); font-size: 13px; }
+    .footer-bottom a:hover { color: var(--accent); }
+
+    /* BACK TO TOP */
+    #btt { position: fixed; bottom: 28px; right: 28px; z-index: 100; width: 46px; height: 46px; border-radius: 50%; background: var(--purple); color: var(--white); border: none; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-lg); opacity: 0; transform: translateY(12px); transition: all var(--transition); }
+    #btt.vis { opacity: 1; transform: translateY(0); }
+    #btt:hover { background: var(--purple-dark); transform: translateY(-3px); }
+
+    /* ANIMATIONS */
+    .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-up.vis { opacity: 1; transform: translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .how-grid { grid-template-columns: repeat(2, 1fr); }
+      .faq-layout { grid-template-columns: 1fr; }
+      .faq-left { display: none; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .quote-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-call { display: none; }
+      .hamburger { display: flex; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .blog-grid { grid-template-columns: 1fr; }
+      .stats-overlay { grid-template-columns: repeat(2, 1fr); }
+      .topbar-left .topbar-item:last-child { display: none; }
+      .t-card { min-width: 300px; }
+    }
+    @media (max-width: 560px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+      .how-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .em-inner { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- Mobile Drawer -->
+<div class="mobile-drawer" id="drawer">
+  <button class="drawer-close" id="drawerClose">✕</button>
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#how">How It Works</a>
+  <a href="#team">Our Team</a>
+  <a href="#testimonials">Testimonials</a>
+  <a href="#faq">FAQ</a>
+  <a href="#quote" style="margin-top:20px;background:rgba(255,255,255,0.1);border-radius:12px;text-align:center;">Get Free Quote</a>
+</div>
+
+<!-- Top Bar -->
+<div id="topbar">
+  <div class="container">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <div class="topbar-item">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          657 Twin Lakes Drive, Reno, NV 89523
+        </div>
+        <div class="topbar-item">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          info@cunextstorm.com
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span>Follow Us:</span>
+        <div class="social-icon">f</div>
+        <div class="social-icon">in</div>
+        <div class="social-icon">▶</div>
+        <div class="social-icon">𝕏</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <div class="logo-mark">🌿</div>
+        CU Next Storm
+      </a>
+      <ul class="nav-links">
+        <li><a href="#" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li class="has-drop">
+          <a href="#">Pages</a>
+          <div class="dropdown">
+            <a href="#team">Our Team</a>
+            <a href="#testimonials">Testimonials</a>
+            <a href="#blog">Blog</a>
+          </div>
+        </li>
+        <li class="has-drop">
+          <a href="#services">Services</a>
+          <div class="dropdown">
+            <a href="#services">Hardscaping</a>
+            <a href="#services">Landscape Design</a>
+            <a href="#services">Irrigation</a>
+            <a href="#services">Planting</a>
+            <a href="#services">Maintenance</a>
+            <a href="#services">Snow Removal</a>
+          </div>
+        </li>
+        <li><a href="#how">How We Work</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+      </ul>
+      <a href="tel:+19195558247" class="nav-call">
+        <span style="font-size:22px;">📞</span>
+        <div>
+          <div class="call-label">Call Now</div>
+          <div class="call-number">919-555-8247</div>
+        </div>
+      </a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="snowflake-deco sf-tl">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <line x1="50" y1="5" x2="50" y2="95" stroke="white" stroke-width="5" stroke-linecap="round"/>
+      <line x1="5" y1="50" x2="95" y2="50" stroke="white" stroke-width="5" stroke-linecap="round"/>
+      <line x1="18" y1="18" x2="82" y2="82" stroke="white" stroke-width="5" stroke-linecap="round"/>
+      <line x1="82" y1="18" x2="18" y2="82" stroke="white" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="50" cy="5" r="5" fill="white"/><circle cx="50" cy="95" r="5" fill="white"/>
+      <circle cx="5" cy="50" r="5" fill="white"/><circle cx="95" cy="50" r="5" fill="white"/>
+      <circle cx="18" cy="18" r="5" fill="white"/><circle cx="82" cy="82" r="5" fill="white"/>
+      <circle cx="82" cy="18" r="5" fill="white"/><circle cx="18" cy="82" r="5" fill="white"/>
+    </svg>
+  </div>
+  <div class="snowflake-deco sf-tr">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <line x1="50" y1="5" x2="50" y2="95" stroke="white" stroke-width="4" stroke-linecap="round"/>
+      <line x1="5" y1="50" x2="95" y2="50" stroke="white" stroke-width="4" stroke-linecap="round"/>
+      <line x1="18" y1="18" x2="82" y2="82" stroke="white" stroke-width="4" stroke-linecap="round"/>
+      <line x1="82" y1="18" x2="18" y2="82" stroke="white" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="50" cy="50" r="7" fill="white"/>
+    </svg>
+  </div>
+  <div class="snowflake-deco sf-bl">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <line x1="50" y1="10" x2="50" y2="90" stroke="white" stroke-width="6" stroke-linecap="round"/>
+      <line x1="10" y1="50" x2="90" y2="50" stroke="white" stroke-width="6" stroke-linecap="round"/>
+      <line x1="22" y1="22" x2="78" y2="78" stroke="white" stroke-width="6" stroke-linecap="round"/>
+      <line x1="78" y1="22" x2="22" y2="78" stroke="white" stroke-width="6" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-left">
+        <div class="section-tag tag-white">🌿 Full-Service Landscaping &amp; Snow Removal</div>
+        <h1>Your Property,<br/>Every Season,<br/><span style="color:#c4b5fd;">Done Right.</span></h1>
+        <p>From spring hardscaping and irrigation to winter snow removal — CU Next Storm handles every aspect of your outdoor property, year-round.</p>
+        <div class="hero-btns">
+          <a href="#quote" class="btn btn-white">Get A Free Quote →</a>
+          <a href="tel:+19195558247" class="btn btn-outline-white">Call Us Now →</a>
+        </div>
+        <div class="hero-proof">
+          <div class="avatar-row">
+            <div class="av">JD</div>
+            <div class="av" style="background:#7c4fe0">MK</div>
+            <div class="av" style="background:#6d28d9">SR</div>
+            <div class="av" style="background:#5b21b6">PL</div>
+          </div>
+          <div class="google-badge">
+            <div class="g-circle">G</div>
+            <div>
+              <div class="g-stars">★★★★★ <span style="color:rgba(255,255,255,0.9);font-weight:700;">5.0</span></div>
+              <div class="g-text">Rated Best Over 15.7k Reviews</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-img-wrap">
+          <img src="hero.jpg" alt="Snow-covered mountain valley at dusk with warm city lights" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="container">
+    <div class="about-tag-row fade-up">
+      <div class="section-tag tag-purple">🌿 About Us</div>
+    </div>
+    <p class="about-headline fade-up">At CU Next Storm, we specialize in full-service landscaping, hardscaping, and year-round property care — so your outdoor spaces look great in every season.</p>
+    <div class="about-img fade-up">
+      <div class="about-img-inner">🏔️</div>
+      <div class="stats-overlay">
+        <div class="stat-item">
+          <div class="stat-num" data-target="500" data-suffix="+">0+</div>
+          <div class="stat-lbl">Happy Clients</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-target="700" data-suffix="+">0+</div>
+          <div class="stat-lbl">Properties Served</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-target="99" data-suffix="%">0%</div>
+          <div class="stat-lbl">Satisfaction Rate</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-target="13" data-suffix="+">0+</div>
+          <div class="stat-lbl">Expert Team</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services" style="padding-top:90px;">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag tag-purple">🛠️ What We Do</div>
+      <h2>Six Services, One Trusted Team</h2>
+      <p>Year-round outdoor property solutions — from the first spring thaw to the last winter storm.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card fade-up">
+        <div class="svc-icon">🪨</div>
+        <h3>Professional Hardscaping</h3>
+        <p>Patios, retaining walls, walkways, fire pits, and outdoor living spaces — built to last with expert craftsmanship and premium materials.</p>
+        <div class="svc-link">Learn More →</div>
+      </div>
+      <div class="svc-card fade-up" style="transition-delay:0.1s">
+        <div class="svc-icon">🌳</div>
+        <h3>Landscape Construction & Design</h3>
+        <p>Full-service design and build. We create beautiful, functional outdoor environments from concept to completion.</p>
+        <div class="svc-link">Learn More →</div>
+      </div>
+      <div class="svc-card fade-up" style="transition-delay:0.2s">
+        <div class="svc-icon">💧</div>
+        <h3>Irrigation Design & Installation</h3>
+        <p>Smart, efficient irrigation systems designed for your property. We install, program, and maintain drip and spray systems that save water and money.</p>
+        <div class="svc-link">Learn More →</div>
+      </div>
+      <div class="svc-card fade-up" style="transition-delay:0.3s">
+        <div class="svc-icon">🌸</div>
+        <h3>Annual & Perennial Planting</h3>
+        <p>Seasonal color, native plants, and curated garden beds installed by our horticulture experts for year-round curb appeal.</p>
+        <div class="svc-link">Learn More →</div>
+      </div>
+      <div class="svc-card fade-up" style="transition-delay:0.4s">
+        <div class="svc-icon">✂️</div>
+        <h3>General Maintenance</h3>
+        <p>Mowing, edging, pruning, mulching, cleanup — scheduled maintenance plans that keep your property looking its absolute best all season.</p>
+        <div class="svc-link">Learn More →</div>
+      </div>
+      <div class="svc-card fade-up" style="transition-delay:0.5s">
+        <div class="svc-icon">❄️</div>
+        <h3>Snow Removal</h3>
+        <p>24/7 emergency plowing, de-icing, and salting for residential and commercial properties. We mobilize before the storm hits.</p>
+        <div class="svc-link">Learn More →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Team -->
+<section id="team">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag tag-purple">👷 Our Team</div>
+      <h2>Meet The Crew</h2>
+      <p>Skilled professionals who take pride in every property they touch — every season.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card fade-up">
+        <div class="team-photo">
+          <div class="team-photo-inner" style="background:linear-gradient(160deg,#e0ddf5,#c8c4ee)">👷</div>
+          <div class="team-share">🔗</div>
+        </div>
+        <div class="team-info"><h3>Kurt Bates</h3><p>Hardscape Specialist</p></div>
+      </div>
+      <div class="team-card fade-up" style="transition-delay:0.1s">
+        <div class="team-photo">
+          <div class="team-photo-inner" style="background:linear-gradient(160deg,#dde8f5,#c4dce8)">🌿</div>
+          <div class="team-share">🔗</div>
+        </div>
+        <div class="team-info"><h3>Bradley Lawlor</h3><p>Landscape Designer</p></div>
+      </div>
+      <div class="team-card fade-up" style="transition-delay:0.2s">
+        <div class="team-photo">
+          <div class="team-photo-inner" style="background:linear-gradient(160deg,#f0ddf5,#e4c4ee)">⭐</div>
+          <div class="team-share">🔗</div>
+        </div>
+        <div class="team-info"><h3>Judith Rodriguez</h3><p>Operations Supervisor</p></div>
+      </div>
+      <div class="team-card fade-up" style="transition-delay:0.3s">
+        <div class="team-photo">
+          <div class="team-photo-inner" style="background:linear-gradient(160deg,#ddf0f5,#c4e4ee)">💼</div>
+          <div class="team-share">🔗</div>
+        </div>
+        <div class="team-info"><h3>Joshua Jones</h3><p>Customer Care Manager</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How We Work -->
+<section id="how">
+  <div class="container">
+    <div class="section-header light fade-up">
+      <div class="section-tag tag-white">🗺️ Our Process</div>
+      <h2>Simple. Fast. Reliable.</h2>
+      <p>From your first call to a completed project — we make it effortless.</p>
+    </div>
+    <div class="how-grid">
+      <div class="how-card fade-up">
+        <span class="how-icon">📞</span>
+        <div class="how-num">01</div>
+        <h3>Call or Request Online</h3>
+        <p>Reach us by phone or submit a quote online. We respond within minutes.</p>
+      </div>
+      <div class="how-card fade-up" style="transition-delay:0.15s">
+        <span class="how-icon">📋</span>
+        <div class="how-num">02</div>
+        <h3>Free On-Site Estimate</h3>
+        <p>We visit your property, assess the scope, and give you a clear, honest quote.</p>
+      </div>
+      <div class="how-card fade-up" style="transition-delay:0.3s">
+        <span class="how-icon">🛠️</span>
+        <div class="how-num">03</div>
+        <h3>We Get To Work</h3>
+        <p>Our experienced crew arrives on schedule and completes the job with care.</p>
+      </div>
+      <div class="how-card fade-up" style="transition-delay:0.45s">
+        <span class="how-icon">✅</span>
+        <div class="how-num">04</div>
+        <h3>You Love The Result</h3>
+        <p>We do a final walkthrough together. You only pay when you're fully satisfied.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag tag-purple">❓ FAQ</div>
+      <h2>Frequently Asked Questions</h2>
+      <p>Answers about our landscaping, hardscaping, and snow removal services.</p>
+    </div>
+    <div class="faq-layout">
+      <div class="faq-left fade-up">
+        <div class="faq-img">
+          <img src="hero.jpg" alt="Winter landscape" style="width:100%;height:100%;object-fit:cover;" />
+        </div>
+      </div>
+      <div class="faq-list fade-up" style="transition-delay:0.15s">
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)"><h3>What landscaping services do you offer?</h3><div class="faq-chevron">▼</div></div>
+          <div class="faq-a"><p>We offer professional hardscaping, full-service landscape construction & design, irrigation installation, annual & perennial planting, general maintenance, and snow removal — complete year-round property care.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)"><h3>Do you handle both residential and commercial properties?</h3><div class="faq-chevron">▼</div></div>
+          <div class="faq-a"><p>Yes — we serve homeowners, HOAs, commercial property managers, and businesses of all sizes. Our crews are equipped for projects of any scale.</p></div>
+        </div>
+        <div class="faq-item open">
+          <div class="faq-q" onclick="toggleFaq(this)"><h3>Do you offer snow removal services?</h3><div class="faq-chevron">▼</div></div>
+          <div class="faq-a"><p>Absolutely. Our 24/7 snow removal team handles plowing, de-icing, and salting for driveways, walkways, and parking lots. Seasonal contracts available — one flat fee for unlimited visits all winter.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)"><h3>Can you design and install an irrigation system?</h3><div class="faq-chevron">▼</div></div>
+          <div class="faq-a"><p>Yes — we custom-design smart irrigation systems for your property's specific needs. We install drip lines, spray heads, and smart controllers, then handle seasonal startup and winterization too.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)"><h3>What does a general maintenance plan include?</h3><div class="faq-chevron">▼</div></div>
+          <div class="faq-a"><p>Our maintenance plans cover mowing, edging, blowing, pruning, mulching, seasonal cleanups, and more. Plans are customized to your property and scheduled at your preferred frequency.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)"><h3>Are you licensed and insured?</h3><div class="faq-chevron">▼</div></div>
+          <div class="faq-a"><p>Yes — we carry full general liability insurance and workers' compensation for all crew members. We're happy to provide proof of insurance before any project begins.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Blog -->
+<section id="blog">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag tag-purple">📰 Our Blog</div>
+      <h2>Landscaping News<br/>And Seasonal Updates</h2>
+      <p>Expert tips on hardscaping, planting, irrigation, and winter prep from our team.</p>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card fade-up">
+        <div class="blog-thumb">
+          <div class="blog-thumb-inner">🪨</div>
+          <div class="blog-date"><div class="day">08</div><div class="mon">Apr</div></div>
+        </div>
+        <div class="blog-body">
+          <div class="blog-cat">Hardscaping</div>
+          <h3>5 Patio Designs That Add Real Value to Your Home</h3>
+          <p>A well-designed patio can increase property value and transform how you use your outdoor space year-round…</p>
+          <a href="#" class="blog-read">Read More ↗</a>
+        </div>
+      </div>
+      <div class="blog-card fade-up" style="transition-delay:0.1s">
+        <div class="blog-thumb">
+          <div class="blog-thumb-inner">💧</div>
+          <div class="blog-date" style="background:#5b21b6"><div class="day">22</div><div class="mon">May</div></div>
+        </div>
+        <div class="blog-body">
+          <div class="blog-cat">Irrigation</div>
+          <h3>How a Smart Irrigation System Cuts Your Water Bill in Half</h3>
+          <p>Modern smart controllers adjust watering schedules based on weather — here's what that means for your lawn…</p>
+          <a href="#" class="blog-read">Read More ↗</a>
+        </div>
+      </div>
+      <div class="blog-card fade-up" style="transition-delay:0.2s">
+        <div class="blog-thumb">
+          <div class="blog-thumb-inner">❄️</div>
+          <div class="blog-date" style="background:#6d28d9"><div class="day">14</div><div class="mon">Oct</div></div>
+        </div>
+        <div class="blog-body">
+          <div class="blog-cat">Snow Removal</div>
+          <h3>How to Prepare Your Property Before the First Snowfall</h3>
+          <p>A few simple steps before winter arrives can make snow removal faster, safer, and less expensive…</p>
+          <a href="#" class="blog-read">Read More ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Quote Form -->
+<section id="quote">
+  <div class="container">
+    <div class="quote-layout">
+      <div class="quote-left fade-up">
+        <div class="section-tag tag-purple">💬 Free Estimate</div>
+        <h2>Get Your Free Quote<br/>in 60 Seconds</h2>
+        <p>No obligation, no pressure. Just a fast, fair estimate for any of our services — landscaping, hardscaping, irrigation, or snow removal.</p>
+        <div class="q-feature">
+          <div class="q-icon">⚡</div>
+          <div class="q-text"><h4>Instant Response</h4><p>We follow up within 15 minutes during business hours.</p></div>
+        </div>
+        <div class="q-feature">
+          <div class="q-icon">💰</div>
+          <div class="q-text"><h4>Transparent Pricing</h4><p>No hidden fees. Your quote is the price you pay.</p></div>
+        </div>
+        <div class="q-feature">
+          <div class="q-icon">📅</div>
+          <div class="q-text"><h4>Flexible Scheduling</h4><p>One-time projects, seasonal maintenance, or annual contracts.</p></div>
+        </div>
+      </div>
+      <div class="fade-up" style="transition-delay:0.2s">
+        <div class="quote-form" id="quoteForm">
+          <h3>Request a Free Quote</h3>
+          <p class="sub">Tell us about your property and what you need done.</p>
+          <p style="font-size:12px;font-weight:700;color:var(--gray-700);text-transform:uppercase;letter-spacing:0.3px;margin-bottom:8px;">Service Needed</p>
+          <div class="pill-row">
+            <button class="pill active" onclick="togglePill(this)">Hardscaping</button>
+            <button class="pill" onclick="togglePill(this)">Landscape Design</button>
+            <button class="pill" onclick="togglePill(this)">Irrigation</button>
+            <button class="pill" onclick="togglePill(this)">Planting</button>
+            <button class="pill" onclick="togglePill(this)">Maintenance</button>
+            <button class="pill" onclick="togglePill(this)">Snow Removal</button>
+          </div>
+          <div class="form-row">
+            <div class="fg"><label>First Name</label><input type="text" placeholder="John"/></div>
+            <div class="fg"><label>Last Name</label><input type="text" placeholder="Smith"/></div>
+          </div>
+          <div class="fg"><label>Email</label><input type="email" placeholder="john@example.com"/></div>
+          <div class="fg"><label>Phone</label><input type="tel" placeholder="(919) 555-0100"/></div>
+          <div class="fg"><label>Property Address</label><input type="text" placeholder="123 Main St, Your City"/></div>
+          <div class="fg">
+            <label>Property Type</label>
+            <select>
+              <option>Residential — Small Yard</option>
+              <option>Residential — Large Yard / Estate</option>
+              <option>Commercial Property</option>
+              <option>HOA / Community</option>
+            </select>
+          </div>
+          <div class="fg"><label>Project Details (optional)</label><textarea placeholder="Describe what you're looking for — e.g. new patio, irrigation system, winter contract…"></textarea></div>
+          <button class="btn btn-purple submit-btn" onclick="submitQuote(event)">Send My Free Quote Request →</button>
+          <p class="form-note">🔒 Your info is safe. No spam, ever.</p>
+        </div>
+        <div id="successMsg">
+          <div class="s-icon">✅</div>
+          <h3>Quote Request Received!</h3>
+          <p>We'll reach out within 15 minutes. Check your email for confirmation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag tag-purple">💬 Reviews</div>
+      <h2>What Our Customers Say</h2>
+      <p>Over 2,400 satisfied homeowners and businesses trust us every season.</p>
+    </div>
+    <div class="t-wrapper fade-up">
+      <div class="t-track" id="tTrack">
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-text">"They redesigned our entire backyard — new patio, retaining wall, and plantings. The crew was professional, clean, and finished ahead of schedule. We've already booked them for irrigation next spring."</p>
+          <div class="t-author"><div class="t-av">JD</div><div><div class="t-name">James Davidson</div><div class="t-loc">Residential · Raleigh, NC</div></div></div>
+        </div>
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-text">"CU Next Storm handles our commercial property's full maintenance contract — mowing, snow plowing, and seasonal plantings. They show up on time every single time. Best vendor we work with."</p>
+          <div class="t-author"><div class="t-av" style="background:#7c4fe0">MK</div><div><div class="t-name">Maria Kowalski</div><div class="t-loc">Property Manager · Durham, NC</div></div></div>
+        </div>
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-text">"The irrigation system they installed has been flawless for two seasons. Water bill dropped noticeably and the lawn has never looked better. They also handle our snow removal — truly one-stop-shop."</p>
+          <div class="t-author"><div class="t-av" style="background:#a78bfa">SR</div><div><div class="t-name">Steve Rodriguez</div><div class="t-loc">Residential · Chapel Hill, NC</div></div></div>
+        </div>
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-text">"We hired them for hardscaping and ended up signing a full maintenance contract. The hardscape work was stunning — every neighbor has asked who did it. Couldn't recommend them more."</p>
+          <div class="t-author"><div class="t-av" style="background:#6d28d9">PL</div><div><div class="t-name">Patricia Lee</div><div class="t-loc">Homeowner · Cary, NC</div></div></div>
+        </div>
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-text">"Called at 5am during a blizzard — crew was here by 6:15. Driveway spotless before I had to leave for work. I've had their seasonal snow contract three years running and will never use anyone else."</p>
+          <div class="t-author"><div class="t-av" style="background:#5b21b6">TW</div><div><div class="t-name">Thomas Walsh</div><div class="t-loc">Residential · Wake Forest, NC</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="t-controls">
+      <button class="t-arrow" id="tPrev">←</button>
+      <div class="t-dots" id="tDots"></div>
+      <button class="t-arrow" id="tNext">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- Emergency Banner -->
+<section id="emergency">
+  <div class="container">
+    <div class="em-inner">
+      <div class="em-text">
+        <h2>Ready for Any Season —<br/>Call Us Today</h2>
+        <p>Landscaping projects, maintenance plans, or emergency snow removal — we're here 24/7.</p>
+      </div>
+      <div class="em-right">
+        <a href="tel:+19195558247" class="em-phone">
+          <span style="font-size:30px;">📞</span>
+          <div>
+            <div class="ph-label">Call Us Anytime</div>
+            <div class="ph-num">919-555-8247</div>
+          </div>
+        </a>
+        <a href="#quote" class="btn btn-white" style="padding:16px 28px;">Get a Free Quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <div class="logo-mark">🌿</div>
+          CU Next Storm
+        </div>
+        <p class="footer-desc">Full-service landscaping, hardscaping, irrigation, planting, maintenance, and snow removal. We keep your property looking great in every season.</p>
+        <div class="f-socials">
+          <div class="f-soc">f</div>
+          <div class="f-soc">in</div>
+          <div class="f-soc">▶</div>
+          <div class="f-soc">𝕏</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Hardscaping</a></li>
+          <li><a href="#services">Landscape Design</a></li>
+          <li><a href="#services">Irrigation</a></li>
+          <li><a href="#services">Planting</a></li>
+          <li><a href="#services">Maintenance</a></li>
+          <li><a href="#services">Snow Removal</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#faq">FAQs</a></li>
+          <li><a href="#team">Our Team</a></li>
+          <li><a href="#quote">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <ul>
+          <li><a href="tel:+19195558247">📞 919-555-8247</a></li>
+          <li><a href="#">📍 657 Twin Lakes Dr, Reno, NV</a></li>
+          <li><a href="mailto:info@cunextstorm.com">✉️ info@cunextstorm.com</a></li>
+          <li><a href="#">⏰ 24/7 Emergency Line</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© Copyright 2025 · CU Next Storm. All Right Reserved</span>
+      <div style="display:flex;gap:20px;">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  window.addEventListener('scroll', () => {
+    const pct = window.scrollY / (document.body.scrollHeight - innerHeight) * 100;
+    document.getElementById('progress').style.width = pct + '%';
+    document.getElementById('btt').classList.toggle('vis', window.scrollY > 400);
+  });
+
+  const drawer = document.getElementById('drawer');
+  document.getElementById('hamburger').addEventListener('click', () => drawer.classList.add('open'));
+  document.getElementById('drawerClose').addEventListener('click', () => drawer.classList.remove('open'));
+  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => drawer.classList.remove('open')));
+
+  function animateCount(el) {
+    const target = +el.dataset.target;
+    const suffix = el.dataset.suffix || '';
+    const dur = 1800;
+    const start = performance.now();
+    (function tick(now) {
+      const t = Math.min((now - start) / dur, 1);
+      const ease = 1 - Math.pow(1 - t, 3);
+      el.textContent = Math.floor(ease * target) + suffix;
+      if (t < 1) requestAnimationFrame(tick);
+    })(start);
+  }
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('vis');
+        e.target.querySelectorAll('[data-target]').forEach(animateCount);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const open = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!open) item.classList.add('open');
+  }
+
+  function togglePill(btn) { btn.classList.toggle('active'); }
+
+  function submitQuote(e) {
+    e.preventDefault();
+    document.getElementById('quoteForm').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+  }
+
+  const track = document.getElementById('tTrack');
+  const dotsEl = document.getElementById('tDots');
+  const cards = track.querySelectorAll('.t-card');
+  let cur = 0;
+  cards.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 't-dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => goTo(i);
+    dotsEl.appendChild(d);
+  });
+  function goTo(i) {
+    cur = Math.max(0, Math.min(i, cards.length - 1));
+    track.style.transform = `translateX(-${cur * (cards[0].offsetWidth + 24)}px)`;
+    dotsEl.querySelectorAll('.t-dot').forEach((d, j) => d.classList.toggle('active', j === cur));
+  }
+  document.getElementById('tPrev').onclick = () => goTo(cur - 1);
+  document.getElementById('tNext').onclick = () => goTo(cur + 1);
+  setInterval(() => goTo((cur + 1) % cards.length), 5000);
+
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
+    navLinks.forEach(a => { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+  });
+</script>
+</body>
+</html>
